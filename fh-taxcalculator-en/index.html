@@ -1578,6 +1578,7 @@ body[data-part] .wrap{min-height:100vh;padding-block:clamp(14px,3vw,22px)}
      substituted by a link, so it does not reopen that hole.
      Empty = the widget stays container-free (the host-bridge arrangement). */
   var GTM_ID = "GTM-M7QJ9DZK";   /* the client's container, loaded inside this frame */
+  var GTM_ID_2 = "GTM-NPFRM97B"; /* 2SK independent measurement — same dataLayer, separate container */
   var GTM_WAIT_FOR_CONSENT = false;          /* true = hold the container until the host says yes */
   var gtmLoaded = false, gtmConsent = !GTM_WAIT_FOR_CONSENT;
 
@@ -1590,6 +1591,10 @@ body[data-part] .wrap{min-height:100vh;padding-block:clamp(14px,3vw,22px)}
     g.async = true;
     g.src = "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(GTM_ID);
     document.head.appendChild(g);
+  if (GTM_ID_2) { /* second container: independent instrument */
+    var g2 = document.createElement("script"); g2.async = true;
+    g2.src = "https://www.googletagmanager.com/gtm.js?id=" + GTM_ID_2;
+    document.head.appendChild(g2); }
   }
 
   /* The ?gtm= parameter was removed (23 Nov). It accepted any GTM-XXXX id, shape-
