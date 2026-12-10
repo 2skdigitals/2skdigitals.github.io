@@ -721,7 +721,7 @@ body[data-part] .wrap{min-height:100vh;padding-block:clamp(14px,3vw,22px)}
     </div>
 
     <div class="gotoline" id="goto-row">
-      <a class="btn" href="#result" id="goto-result" data-i18n="s1.goto">Check the calculation result</a>
+      <a class="btn" href="#result" id="goto-result" data-reveal="result" data-i18n="s1.goto">Check the calculation result</a>
       <span id="upd" class="msg ok" hidden data-i18n="s1.updated">Result updated</span>
     </div>
   </section>
@@ -1931,6 +1931,21 @@ body[data-part] .wrap{min-height:100vh;padding-block:clamp(14px,3vw,22px)}
     });
   }
   $("#goto-result").addEventListener("click", function () { render(); scheduleHeight(); });
+  /* an in-page hash cannot scroll an auto-height frame: ask the host to scroll its page */
+  function revealTo(id){
+    if (!host) return;
+    var el = document.getElementById(id);
+    if (!el) return;
+    var y = Math.max(0, Math.round(el.getBoundingClientRect().top + (window.pageYOffset || 0)));
+    post({type:"reveal", id:id, y:y});
+  }
+  $$("[data-reveal]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var id = a.getAttribute("data-reveal");
+      if (!id || !host) return;          /* standalone: the native hash jump still works */
+      e.preventDefault(); revealTo(id);
+    });
+  });
 
   /* payment surface */
   var qrSeen = false;
