@@ -1512,6 +1512,7 @@ body[data-part] .wrap{min-height:100vh;padding-block:clamp(14px,3vw,22px)}
        7th GA4 custom dimension (Event scope) or it reads as (not set). */
     p.lang = L;
     post({type:"event", name:name, params:p});
+    relay(name, p);   /* the path that actually reports from inside the client's frame */
     if (GTM_ID && gtmLoaded) {
       /* the frame's URL is not the page the donor is on. document.referrer is the
          only honest source for it from inside a cross-origin frame, and without it
@@ -1553,6 +1554,7 @@ body[data-part] .wrap{min-height:100vh;padding-block:clamp(14px,3vw,22px)}
     ro.observe($("#root"));
   }
   window.addEventListener("load", function(){ pushHeight(true);
+    relay("page_view", {widget_lang: L});
     /* after paint: the container must never delay the calculator */
     if (window.requestIdleCallback) requestIdleCallback(gtmLoad, {timeout: 2500}); else setTimeout(gtmLoad, 1200);
   });
@@ -1579,6 +1581,22 @@ body[data-part] .wrap{min-height:100vh;padding-block:clamp(14px,3vw,22px)}
      Empty = the widget stays container-free (the host-bridge arrangement). */
   var GTM_ID = "GTM-M7QJ9DZK";   /* the client's container, loaded inside this frame */
   var GTM_ID_2 = "GTM-NPFRM97B"; /* 2SK independent measurement — same dataLayer, separate container */
+  /* server-side relay: the browser tag reports nothing inside a third-party frame */
+  var RELAY_URL = "https://fhf-analytics.2skdigitals.workers.dev";
+  function fhfCid(){
+    try { var k="fhf_cid", v=localStorage.getItem(k);
+      if (!v) { v = Date.now().toString(36) + "." + Math.random().toString(36).slice(2,10); localStorage.setItem(k, v); }
+      return v; } catch(e){ return "anon." + Math.random().toString(36).slice(2,10); }
+  }
+  function relay(name, params){
+    if (!RELAY_URL || !name) return;
+    var body = JSON.stringify({name:name, params:params||{}, cid:fhfCid(),
+      dl:(document.referrer || "").split("#")[0] || location.href, dt:document.title});
+    try {
+      if (navigator.sendBeacon) { navigator.sendBeacon(RELAY_URL, new Blob([body], {type:"text/plain;charset=UTF-8"})); return; }
+      fetch(RELAY_URL, {method:"POST", body:body, headers:{"Content-Type":"text/plain;charset=UTF-8"}, keepalive:true});
+    } catch(e){}
+  }
   var GTM_WAIT_FOR_CONSENT = false;          /* true = hold the container until the host says yes */
   var gtmLoaded = false, gtmConsent = !GTM_WAIT_FOR_CONSENT;
 
