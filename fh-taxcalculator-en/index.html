@@ -1588,9 +1588,16 @@ body[data-part] .wrap{min-height:100vh;padding-block:clamp(14px,3vw,22px)}
       if (!v) { v = Date.now().toString(36) + "." + Math.random().toString(36).slice(2,10); localStorage.setItem(k, v); }
       return v; } catch(e){ return "anon." + Math.random().toString(36).slice(2,10); }
   }
+  function fhfSid(){
+    try { var k="fhf_sid", v=sessionStorage.getItem(k);
+      if (!v) { v = String(Math.floor(Date.now()/1000)); sessionStorage.setItem(k, v); }
+      return v; } catch(e){ return String(Math.floor(Date.now()/1000)); }
+  }
   function relay(name, params){
     if (!RELAY_URL || !name) return;
-    var body = JSON.stringify({name:name, params:params||{}, cid:fhfCid(),
+    var q = {}, kk; for (kk in (params||{})) if (Object.prototype.hasOwnProperty.call(params,kk)) q[kk] = params[kk];
+    q.session_id = fhfSid();
+    var body = JSON.stringify({name:name, params:q, cid:fhfCid(),
       dl:(document.referrer || "").split("#")[0] || location.href, dt:document.title});
     try {
       if (navigator.sendBeacon) { navigator.sendBeacon(RELAY_URL, new Blob([body], {type:"text/plain;charset=UTF-8"})); return; }
