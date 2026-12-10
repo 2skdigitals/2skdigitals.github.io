@@ -648,6 +648,10 @@ body[data-part] .wrap{min-height:100vh;padding-block:clamp(14px,3vw,22px)}
   *{transition-duration:1ms!important}
 }
 
+
+/* ── the summary hint: a label, not a control (2026-12-10) ───────────────── */
+.btn.is-hint{pointer-events:none;cursor:default;-webkit-user-select:none;user-select:none}
+.btn.is-hint:focus-visible{outline:none}
 </style>
 </head>
 <body>
@@ -721,7 +725,7 @@ body[data-part] .wrap{min-height:100vh;padding-block:clamp(14px,3vw,22px)}
     </div>
 
     <div class="gotoline" id="goto-row">
-      <a class="btn" href="#result" id="goto-result" data-reveal="result" data-i18n="s1.goto">Check the calculation result</a>
+      <div class="btn is-hint" id="goto-result" role="note" data-i18n="s1.goto">Check the calculation result</div>
       <span id="upd" class="msg ok" hidden data-i18n="s1.updated">Result updated</span>
     </div>
   </section>
@@ -1106,7 +1110,7 @@ body[data-part] .wrap{min-height:100vh;padding-block:clamp(14px,3vw,22px)}
       "s1.exact.label": "全年應評稅入息",
       "s1.exact.ph": "例如 500,000",
       "s1.exact.hint": "按實際入息、累進稅級及 35% 扣稅上限計算。僅於本機運算，不會上傳或儲存。",
-      "s1.goto": "查看計算結果",
+      "s1.goto": "立即查看以下結果 ↓",
       "s1.updated": "結果已更新",
       "s2.h": "捐款扣稅計算結果",
       "s2.netlabel": "您的全額捐款",
@@ -1260,7 +1264,7 @@ body[data-part] .wrap{min-height:100vh;padding-block:clamp(14px,3vw,22px)}
       "s1.exact.label": "Assessable income for the year",
       "s1.exact.ph": "e.g. 500,000",
       "s1.exact.hint": "Calculated with exact income, progressive tax rates, and 35% deduction cap. Processed locally; never stored.",
-      "s1.goto": "Check the calculation result",
+      "s1.goto": "Check the calculation result ↓",
       "s1.updated": "Result updated",
       "s2.h": "Tax Deduction Summary",
       "s2.netlabel": "Your donation",
