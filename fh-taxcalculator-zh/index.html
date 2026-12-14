@@ -1866,7 +1866,7 @@ body[data-part] .wrap{min-height:100vh;padding-block:clamp(14px,3vw,22px)}
       var annual = digits(st.amount) * (st.mode === "monthly" ? MONTHS : 1);
       var inc = st.exact > 0 ? st.exact : (st.band === "unknown" ? 0 : BANDS[st.band].lo);
       track("calc_result_shown", {
-        band: st.band === "unknown" ? "unknown" : "band",
+        band: st.band || "unknown",
         donation_type: st.mode,
         exact: st.exact > 0 ? "yes" : "no",
         cap_state: annual <= 0 ? "unlikely"
